@@ -1,3 +1,5 @@
+const [GRID_WIDTH, GRID_HEIGHT] = [4,4]
+
 let grid = [
     [],
     [],
@@ -9,7 +11,7 @@ let container = document.querySelector("#container")
 
 
 
-function createSquare (x,y)
+function createSquare (x,y, row)
 {
     const [WIDTH, HEIGHT] = ["50px", "50px"]
 
@@ -20,15 +22,23 @@ function createSquare (x,y)
 
     square.style.borderStyle = "solid"
 
-    container.appendChild(square)
+    row.appendChild(square)
 
     grid[x][y] = square
 }
 
-for (let i = 0; i < 4; i++)
+for (let i = 0; i < GRID_HEIGHT; i++)
 {
-    for (let j = 0; j < 4; j++)
+    let row = document.createElement("div")
+    row.style.display = "flex"
+    container.append(row)
+    for (let j = 0; j < GRID_WIDTH; j++)
     {
-        createSquare(i,j)
+        createSquare(i,j, row)
     }
 }
+
+// Turning it into a grid
+
+container.style.display = "flex"
+container.style.flexDirection = "column"
